@@ -5,5 +5,5 @@ __pycache__/
 .venv/
 node_modules/
 *.tsbuildinfo
-weights/stt/
-weights/tts/
+weights/*
+!weights/download_weights.sh
