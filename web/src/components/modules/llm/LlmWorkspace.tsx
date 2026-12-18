@@ -297,6 +297,10 @@ export const LlmWorkspace: React.FC<LlmWorkspaceProps> = ({ onBackToHub }) => {
 
     try {
       setError(null);
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setError('เบราว์เซอร์บล็อกไมโครโฟนบน HTTP (IP ภายนอก) กรุณาเปิดผ่าน HTTPS หรือ localhost');
+        return;
+      }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const audioCtx = new AudioContext();
       const source = audioCtx.createMediaStreamSource(stream);
@@ -371,6 +375,10 @@ export const LlmWorkspace: React.FC<LlmWorkspaceProps> = ({ onBackToHub }) => {
 
     try {
       setError(null);
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setError('เบราว์เซอร์บล็อกไมโครโฟนบน HTTP (IP ภายนอก) กรุณาเปิดผ่าน HTTPS หรือ localhost');
+        return;
+      }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const recorder = new MediaRecorder(stream);
       audioChunksRef.current = [];

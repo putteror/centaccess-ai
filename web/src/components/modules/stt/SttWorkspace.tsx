@@ -119,6 +119,10 @@ export const SttWorkspace: React.FC<SttWorkspaceProps> = ({ onBackToHub }) => {
   const startRecording = async () => {
     try {
       setError(null);
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setError('เบราว์เซอร์บล็อกไมโครโฟนบน HTTP (IP ภายนอก) กรุณาเปิดผ่าน HTTPS หรือ localhost หรือใช้วิธีอัปโหลดไฟล์เสียงแทน');
+        return;
+      }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const recorder = new MediaRecorder(stream);
       chunksRef.current = [];
@@ -218,6 +222,10 @@ export const SttWorkspace: React.FC<SttWorkspaceProps> = ({ onBackToHub }) => {
     }
     try {
       setRefMessage(null);
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setTtsError('เบราว์เซอร์บล็อกไมโครโฟนบน HTTP (IP ภายนอก) กรุณาเปิดผ่าน HTTPS หรือ localhost หรือเลือกอัปโหลดไฟล์เสียงแทน');
+        return;
+      }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const recorder = new MediaRecorder(stream);
       refChunksRef.current = [];
