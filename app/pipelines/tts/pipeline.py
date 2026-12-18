@@ -246,6 +246,10 @@ class TTSPipeline(BasePipeline):
         import torch
         import torchaudio
 
+        if os.name == "nt":
+            # Avoid Windows cuDNN DLL mismatch (cudnnGetLibConfig Error 127) while keeping CUDA GPU active
+            torch.backends.cudnn.enabled = False
+
         try:
             import torchcodec  # noqa: F401
         except ImportError:

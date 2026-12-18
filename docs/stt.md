@@ -43,7 +43,7 @@
 | `language` | `string \| null` | `"th"` | รหัสภาษา (เช่น `"th"`, `"en"`) หรือ `null` เพื่อตรวจจับอัตโนมัติ |
 | `task` | `string` | `"transcribe"` | `"transcribe"` (ถอดความตามภาษาพูด) หรือ `"translate"` (แปลเป็นภาษาอังกฤษ) |
 | `vadFilter` | `boolean` | `true` | กรองช่วงเงียบด้วย Silero VAD อัตโนมัติ |
-| `beamSize` | `integer` | `5` | ขนาด Beam Search |
+| `beamSize` | `integer` | `1` | ขนาด Beam Search (`1` เร็วสุดบน CPU) |
 | `wordTimestamps` | `boolean` | `false` | คืนค่า Timestamp ระดับคำ |
 
 ---

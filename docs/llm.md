@@ -11,7 +11,7 @@
 | **HTTP REST (Models)** | `GET /api/v1/llm/models` | ดึงรายการโมเดลที่มีอยู่ใน Ollama / LM Studio |
 | **HTTP REST (Chat)** | `POST /api/v1/llm/chat` | ส่งข้อความหรือประวัติแชต (Non-streaming) |
 | **HTTP REST (Stream)** | `POST /api/v1/llm/chat/stream` | ส่งคำตอบแบบ Token-by-token ผ่าน SSE |
-| **HTTP REST (Voice)** | `POST /api/v1/llm/voice` | ส่งไฟล์เสียง -> ถอดความ (STT) -> ถาม LLM ในคำขอเดียว |
+| **HTTP REST (Voice)** | `POST /api/v1/llm/voice` | ส่งไฟล์เสียง -> ถอดความ (STT) -> ถาม LLM (และสร้างเสียงตอบกลับด้วย TTS เมื่อ `returnAudio=true`) |
 | **MQTT v5 / v3.1.1** | `centaccess/ai/request` (`module: "llm"`) | ส่งคำสั่งถาม LLM แบบ Asynchronous ผ่าน Broker |
 
 ### การตั้งค่า Environment Variables
@@ -95,13 +95,16 @@
 
 ### ตัวอย่างโค้ดเรียกใช้งาน
 
-#### cURL (Voice-to-LLM)
+#### cURL (Voice-to-LLM พร้อมเสียงตอบกลับ `returnAudio=true`)
 ```bash
 curl -X POST http://localhost:8000/api/v1/llm/voice \
   -F "file=@command.wav" \
   -F "language=th" \
+  -F "returnAudio=true" \
   -F 'options={"model":"qwen3.5:4b","think":false,"plainText":true,"keepAlive":-1}'
 ```
+
+ผลลัพธ์เมื่อเปิด `returnAudio=true` จะเพิ่มฟิลด์ `audioBase64` (`data:audio/wav;base64,...` หรือ `audio/mpeg`), `audioMimeType`, และ `ttsTimeMs` เข้ามาใน `data` ของ `AIResponse` ด้วย
 
 #### cURL (HTTP)
 ```bash

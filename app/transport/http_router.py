@@ -235,6 +235,8 @@ async def llm_voice_endpoint(
     language: Optional[str] = Form(default="th"),
     model: Optional[str] = Form(default=None),
     systemPrompt: Optional[str] = Form(default=None),
+    returnAudio: bool = Form(default=False),
+    voice: Optional[str] = Form(default=None),
     messages: Optional[str] = Form(default=None),
     options: Optional[str] = Form(default=None),
 ) -> AIResponse:
@@ -242,7 +244,7 @@ async def llm_voice_endpoint(
     Combined Voice-to-LLM pipeline:
     1. Transcribe uploaded audio using STT (faster-whisper)
     2. Send transcribed text to LLM (Ollama / LM Studio / Cloud)
-    3. Return both transcript and clean plain-text reply (plus toolCalls if any).
+    3. Optionally synthesize reply into audioBase64 when returnAudio=true.
     """
     audio_bytes = await file.read()
     if not audio_bytes:
@@ -268,6 +270,10 @@ async def llm_voice_endpoint(
         parsed_options.setdefault("model", model)
     if systemPrompt:
         parsed_options.setdefault("systemPrompt", systemPrompt)
+    if returnAudio:
+        parsed_options.setdefault("returnAudio", True)
+    if voice:
+        parsed_options.setdefault("voice", voice)
 
     dispatcher = _get_dispatcher(request)
     task_id = f"task-{uuid.uuid4().hex[:10]}"

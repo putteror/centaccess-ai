@@ -4,13 +4,24 @@
 
 ## ภาพรวมโมดูล Text-to-Speech
 
-โมดูล **Text-to-Speech (`tts`)** สำหรับแปลงข้อความเป็นเสียงพูดธรรมชาติ (Neural Voices) โดยใช้ `edge-tts` รองรับภาษาไทย (`th-TH-PremwadeeNeural`, `th-TH-NiwatNeural`) และหลายภาษาทั่วโลก
+โมดูล **Text-to-Speech (`tts`)** สำหรับแปลงข้อความเป็นเสียงพูดธรรมชาติ รองรับทั้ง **Local `F5-TTS-Thai`** (รันบน GPU/MPS ของเครื่องตัวเอง Offline 100%, เสียง `.wav`) และ **`edge-tts`** (Cloud Neural Voices, เสียง `.mp3`)
 
 | ช่องทาง | Endpoint / Topic | คำอธิบาย |
 | :--- | :--- | :--- |
-| **HTTP REST (MP3 Stream)** | `POST /api/v1/tts/speak` | คืนไฟล์เสียง `audio/mpeg` (.mp3) โดยตรง |
-| **HTTP REST (JSON)** | `POST /api/v1/tts/synthesize` | คืน `AIResponse` พร้อม `audioBase64` (`data:audio/mpeg;base64,...`) |
+| **HTTP REST (Audio Stream)** | `POST /api/v1/tts/speak` | คืนไฟล์เสียง `audio/wav` หรือ `audio/mpeg` โดยตรง |
+| **HTTP REST (Audio GET)** | `GET /api/v1/tts/speak` | สตรีมไฟล์เสียงสำหรับ `<audio src="...">` บนเว็บ |
+| **HTTP REST (JSON)** | `POST /api/v1/tts/synthesize` | คืน `AIResponse` พร้อม `audioBase64` (`data:audio/...;base64,...`) |
+| **HTTP REST (Ref Info)** | `GET /api/v1/tts/reference` | ตรวจสอบสถานะเสียงต้นแบบ (`ref.wav` & `ref.txt`) |
+| **HTTP REST (Ref Upload)** | `POST /api/v1/tts/reference` | อัปโหลด/อัดเสียงต้นแบบสำหรับ `F5-TTS-Thai` (แปลงเป็น 24kHz WAV อัตโนมัติ) |
 | **MQTT v5 / v3.1.1** | `centaccess/ai/request` (`module: "tts"`) | ส่งคำสั่งสังเคราะห์เสียงแบบ Asynchronous |
+
+### การตั้งค่า Environment Variables
+
+* `TTS_PROVIDER`: `"auto"` (ใช้ `f5_tts` ถ้ามีโมเดล+`ref.wav` ไม่งั้น fallback `edge_tts`), `"f5_tts"`, หรือ `"edge_tts"`
+* `TTS_F5_MODEL`: `"v1"` หรือ `"v2"`
+* `TTS_F5_STEP`: จำนวน Flow Matching steps (แนะนำ `16` สำหรับความสมดุลระหว่างความเร็วและความใส)
+* `TTS_REF_AUDIO`: พาธไฟล์เสียงต้นแบบ (ค่าเริ่มต้น `weights/tts/ref.wav`)
+* `TTS_VOICE`: ชื่อเสียงของ `edge-tts` (ค่าเริ่มต้น `th-TH-PremwadeeNeural`)
 
 ---
 

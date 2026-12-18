@@ -405,10 +405,39 @@ class Dispatcher:
             llm_ms = llm_result.get("inferenceTimeMs", 0.0)
             reply_text = llm_result.get("content", "")
 
+            return_audio = bool(opts.get("returnAudio", opts.get("return_audio", False)))
+            audio_b64 = None
+            audio_mime = None
+            tts_ms = 0.0
+            tts_voice = None
+            tts_provider = None
+
+            if return_audio and reply_text:
+                tts_res = await self.tts_pipeline.synthesize_base64(
+                    text=reply_text,
+                    voice=opts.get("voice"),
+                    rate=opts.get("rate"),
+                    pitch=opts.get("pitch"),
+                )
+                audio_b64 = tts_res.get("audioBase64")
+                audio_mime = tts_res.get("mimeType")
+                tts_ms = tts_res.get("inferenceTimeMs", 0.0)
+                tts_voice = tts_res.get("voice")
+                tts_provider = tts_res.get("provider")
+                total_ms = round((time.perf_counter() - start_ts) * 1000.0, 2)
+
             combined = {
                 "transcript": transcript,
                 "reply": reply_text,
                 "content": reply_text,
+                "audioBase64": audio_b64,
+                "audio_base64": audio_b64,
+                "audioMimeType": audio_mime,
+                "audio_mime_type": audio_mime,
+                "ttsVoice": tts_voice,
+                "tts_voice": tts_voice,
+                "ttsProvider": tts_provider,
+                "tts_provider": tts_provider,
                 "language": stt_result.get("language"),
                 "durationSec": stt_result.get("durationSec"),
                 "duration_sec": stt_result.get("duration_sec"),
@@ -422,6 +451,8 @@ class Dispatcher:
                 "stt_time_ms": stt_ms,
                 "llmTimeMs": llm_ms,
                 "llm_time_ms": llm_ms,
+                "ttsTimeMs": tts_ms,
+                "tts_time_ms": tts_ms,
                 "totalTimeMs": total_ms,
                 "total_time_ms": total_ms,
             }
