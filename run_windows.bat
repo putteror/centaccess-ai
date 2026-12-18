@@ -20,6 +20,8 @@ if not exist ".venv\Scripts\python.exe" (
     call ".venv\Scripts\activate.bat"
 )
 
+set "PATH=%CD%\.venv\Lib\site-packages\nvidia\cudnn\bin;%CD%\.venv\Lib\site-packages\nvidia\cublas\bin;%PATH%"
+
 echo [INFO] Starting CentAccess AI Studio on http://0.0.0.0:8000 ...
 python -c "import asyncio, uvicorn; cfg = uvicorn.Config('app.main:app', host='0.0.0.0', port=8000); srv = uvicorn.Server(cfg); r = asyncio.Runner(loop_factory=asyncio.SelectorEventLoop); r.run(srv.serve())"
 pause
