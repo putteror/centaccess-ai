@@ -21,5 +21,5 @@ if not exist ".venv\Scripts\python.exe" (
 )
 
 echo [INFO] Starting CentAccess AI Studio on http://0.0.0.0:8000 ...
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+python -c "import asyncio, uvicorn; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); uvicorn.run('app.main:app', host='0.0.0.0', port=8000)"
 pause
