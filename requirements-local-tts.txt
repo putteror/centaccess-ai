@@ -1,0 +1,3 @@
+# Optional Local TTS dependencies for running natively on macOS (Apple Silicon MPS) or GPU servers
+f5-tts-th>=0.1.0
+soundfile>=0.12.1

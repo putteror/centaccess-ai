@@ -1,0 +1,46 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="sparkle" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="cyan" x1="30" y1="80" x2="145" y2="175" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="45%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="blue" x1="95" y1="75" x2="210" y2="175" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="55%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="glass" x1="65" y1="55" x2="175" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46" />
+      <stop offset="40%" stop-color="#BAE6FD" stop-opacity="0.18" />
+      <stop offset="75%" stop-color="#0284C7" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.24" />
+    </linearGradient>
+    <linearGradient id="sheen" x1="55" y1="60" x2="140" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+      <stop offset="65%" stop-color="#E0F2FE" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02" />
+    </linearGradient>
+    <linearGradient id="rim" x1="60" y1="50" x2="180" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="30%" stop-color="#BAE6FD" stop-opacity="0.55" />
+      <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+  <rect x="95" y="45" width="106" height="106" rx="0" transform="rotate(45 95 45)" fill="url(#cyan)" />
+  <rect x="145" y="45" width="106" height="106" rx="0" transform="rotate(45 145 45)" fill="url(#blue)" />
+  <rect x="120" y="37" width="117" height="117" rx="0" transform="rotate(45 120 37)" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.8" stroke-linejoin="miter" />
+  <polygon points="120,37 154,71 94,176 37.3,119.7" fill="url(#sheen)" />
+  <g filter="url(#sparkle)">
+    <ellipse cx="81" cy="83" rx="14" ry="1.6" transform="rotate(-45 81 83)" fill="#FFFFFF" fill-opacity="0.9" />
+    <ellipse cx="159" cy="157" rx="15" ry="1.6" transform="rotate(-45 159 157)" fill="#FFFFFF" fill-opacity="0.95" />
+  </g>
+</svg>
