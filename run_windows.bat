@@ -1,0 +1,25 @@
+@echo off
+cd /d "%~dp0"
+title CentAccess AI Studio (Port 8000)
+
+if not exist ".venv\Scripts\python.exe" (
+    echo [INFO] Creating Python virtual environment...
+    py -3.11 -m venv .venv 2>nul || python -m venv .venv
+    if errorlevel 1 (
+        echo [ERROR] Python 3.11 not found. Please install Python 3.11 and add to PATH.
+        pause
+        exit /b 1
+    )
+    call ".venv\Scripts\activate.bat"
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+    echo [INFO] Installing PyTorch CUDA 12.4 and Local TTS...
+    pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+    pip install -r requirements-local-tts.txt
+) else (
+    call ".venv\Scripts\activate.bat"
+)
+
+echo [INFO] Starting CentAccess AI Studio on http://0.0.0.0:8000 ...
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+pause
